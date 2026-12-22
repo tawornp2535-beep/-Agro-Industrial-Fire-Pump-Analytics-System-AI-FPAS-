@@ -1617,9 +1617,7 @@
             <span>ซิงค์กับฐานข้อมูล Google Sheets เรียบร้อย (Cloud Sync Active)</span>
             <span style="background: #10B981; color: #FFFFFF; font-size: 0.65rem; padding: 2px 8px; border-radius: 12px; font-weight: 800; letter-spacing: 0.5px;">✓ ซิงค์ข้อมูลแล้ว</span>
           </div>
-          <div style="font-size: 0.74rem; color: #374151; margin-top: 2px;">
-            แสดงผลข้อมูลเหตุการณ์ <b>3,201 รายการ</b>, <b>14 รอบการเดินเครื่อง</b> และสถานะ NFPA 25 ซิงค์ตรงกับ Google Sheets
-          </div>
+          <div id="gsheetsBannerSummary" style="font-size: 0.74rem; color: #374151; margin-top: 2px;">-</div>
         </div>
       </div>
       <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
@@ -4496,7 +4494,7 @@
         </div>
         <div class="exp-cat-desc">แยกการรัน Crank 1 และ Crank 2, เวลาเริ่ม-หยุด, ระยะเวลารัน, ค่าแรงดันน้ำ</div>
         <div class="exp-cat-badge" style="color:var(--accent-cyan);">
-          <span id="expCountRuns">13 รอบ</span> (C1: 7 รอบ | C2: 6 รอบ)
+          <span id="expCountRuns">-</span>
         </div>
       </div>
 
@@ -4763,25 +4761,25 @@
     <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:10px;margin-bottom:16px;">
       <div style="background:rgba(0,119,255,0.15);border:1px solid var(--accent-cyan);border-radius:10px;padding:10px;text-align:center;">
         <div style="font-size:0.65rem;color:var(--text-secondary);text-transform:uppercase;">ชั่วโมงรวมสะสมของปั๊ม</div>
-        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-cyan);margin:3px 0;" id="modalPumpTotal">89:50</div>
+        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-cyan);margin:3px 0;" id="modalPumpTotal">-</div>
         <div style="font-size:0.62rem;color:var(--text-secondary)">Pump Total Hours</div>
       </div>
 
       <div style="background:rgba(0,229,255,0.12);border:1px solid rgba(0,229,255,0.4);border-radius:10px;padding:10px;text-align:center;">
         <div style="font-size:0.65rem;color:var(--accent-cyan);text-transform:uppercase;">⚡ รันล่าสุด Crank 1 (B1)</div>
-        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-cyan);margin:3px 0;" id="modalLastCrank1">17:24</div>
-        <div style="font-size:0.62rem;color:var(--text-secondary)" id="modalLastCrank1Sub">17 นาที 24 วินาที (6 รอบ)</div>
+        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-cyan);margin:3px 0;" id="modalLastCrank1">-</div>
+        <div style="font-size:0.62rem;color:var(--text-secondary)" id="modalLastCrank1Sub">-</div>
       </div>
 
       <div style="background:rgba(255,145,0,0.12);border:1px solid rgba(255,145,0,0.4);border-radius:10px;padding:10px;text-align:center;">
         <div style="font-size:0.65rem;color:var(--accent-orange);text-transform:uppercase;">⚡ รันล่าสุด Crank 2 (B2)</div>
-        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-orange);margin:3px 0;" id="modalLastCrank2">08:51</div>
-        <div style="font-size:0.62rem;color:var(--text-secondary)" id="modalLastCrank2Sub">8 นาที 51 วินาที (8 รอบ)</div>
+        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-orange);margin:3px 0;" id="modalLastCrank2">-</div>
+        <div style="font-size:0.62rem;color:var(--text-secondary)" id="modalLastCrank2Sub">-</div>
       </div>
 
       <div style="background:rgba(179,136,255,0.12);border:1px solid rgba(179,136,255,0.4);border-radius:10px;padding:10px;text-align:center;">
         <div style="font-size:0.65rem;color:var(--text-secondary);text-transform:uppercase;">ชั่วโมงตู้คอนโทรลเลอร์</div>
-        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-purple);margin:3px 0;" id="modalCtrlHours">99999:59</div>
+        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-purple);margin:3px 0;" id="modalCtrlHours">-</div>
         <div style="font-size:0.62rem;color:var(--text-secondary)">Controller Total Hours</div>
       </div>
     </div>
@@ -4790,7 +4788,7 @@
     <!-- Engine Run Cycles Breakdown Table -->
     <div style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
       <strong style="font-size:0.8rem;color:var(--accent-cyan)">📋 รายละเอียดรอบการรันเครื่องยนต์ แยกตามประเภท Crank 1 / Crank 2</strong>
-      <span style="font-size:0.7rem;color:var(--text-secondary)" id="modalSessionsCount">ทั้งหมด 14 รอบ (C1: 6 รอบ | C2: 8 รอบ)</span>
+      <span style="font-size:0.7rem;color:var(--text-secondary)" id="modalSessionsCount">-</span>
     </div>
 
     <div style="max-height:220px;overflow-y:auto;border:1px solid var(--panel-border);border-radius:8px;">
@@ -4973,12 +4971,26 @@ const DEFAULT_LOG_SUMMARY = {
 // ══════════════════════════════════════════════════════════════════
 //  3. Parser for Firetrol .TXT Log File
 // ══════════════════════════════════════════════════════════════════
+function normalizeEventDt(dt) {
+  if (!dt) return "";
+  return String(dt).trim().replace(/\.0+$/, "");
+}
+
+function sortEventsChrono(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .map((item, idx) => ({ item, idx, ts: new Date(item.dt).getTime() || 0 }))
+    .sort((a, b) => (a.ts - b.ts) || (a.idx - b.idx))
+    .map(x => x.item);
+}
+
 function parseFiretrolLogText(text) {
   const lines = text.split(/\r?\n/);
   const events = [];
   const meta = { ...EMPTY_LOG_SUMMARY };
 
-  lines.forEach((line) => {
+  lines.forEach((rawLine) => {
+    const line = String(rawLine || "");
     // Battery check
     if (/B1\s+([\d\.]+)\s*V\s+([\d\.]+)\s*A\s+([\d\.]+)\s*V~/.test(line)) {
       const m = line.match(/B1\s+([\d\.]+)\s*V\s+([\d\.]+)\s*A\s+([\d\.]+)\s*V~/);
@@ -4990,23 +5002,25 @@ function parseFiretrolLogText(text) {
     }
     if (/Model:\s*(.+)/i.test(line)) {
       meta.model = line.match(/Model:\s*(.+)/i)[1].trim();
+    } else if (meta.model === "-" && /^\s*(MarkII[A-Za-z0-9\-]*)\s*:/i.test(line)) {
+      meta.model = line.match(/^\s*(MarkII[A-Za-z0-9\-]*)\s*:/i)[1].trim();
     }
     if (/SN:\s+([A-Za-z0-9\-]+)/.test(line)) {
       const m = line.match(/SN:\s+([A-Za-z0-9\-]+)/);
       meta.sn = m[1];
     }
-    if (/Pump\s*Total[^\d\r\n]*(\d+:\d+)/i.test(line)) {
-      meta.pump_total = line.match(/Pump\s*Total[^\d\r\n]*(\d+:\d+)/i)[1];
+    if (/^\s*Pump\s*Total\b[^\d\r\n]*(\d+:\d+)/i.test(line)) {
+      meta.pump_total = line.match(/^\s*Pump\s*Total\b[^\d\r\n]*(\d+:\d+)/i)[1];
     }
-    if (/Pump\s*Last[^\d\r\n]*(\d+:\d+)/i.test(line)) {
-      meta.pump_last = line.match(/Pump\s*Last[^\d\r\n]*(\d+:\d+)/i)[1];
+    if (/^\s*Pump\s*Last\b[^\d\r\n]*(\d+:\d+)/i.test(line)) {
+      meta.pump_last = line.match(/^\s*Pump\s*Last\b[^\d\r\n]*(\d+:\d+)/i)[1];
     }
-    if (/Controller[^\d\r\n]*(\d+:\d+)/i.test(line)) {
-      meta.controller_hours = line.match(/Controller[^\d\r\n]*(\d+:\d+)/i)[1];
+    if (/^\s*Controller(?:\s+Hours|\s+Total|\s+Time)?\s*:?\s+(\d+:\d+)\b/i.test(line)) {
+      meta.controller_hours = line.match(/^\s*Controller(?:\s+Hours|\s+Total|\s+Time)?\s*:?\s+(\d+:\d+)\b/i)[1];
     }
 
-    // Match Event Line: MM-DD-YYYY HH:MM:SS.SS EventName   XXX psi
-    const evMatch = line.match(/^(\d{2})-(\d{2})-(\d{4})\s+(\d{2}:\d{2}:\d{2}(?:\.\d+)?)\s+(.+?)\s{2,}(\d+)\s+psi/);
+    // Match Event Line: MM-DD-YYYY HH:MM:SS(.SS) EventName   XXX psi (supports spaces or tabs)
+    const evMatch = line.match(/^\s*(\d{2})-(\d{2})-(\d{4})\s+(\d{2}:\d{2}:\d{2}(?:\.\d+)?)\s+(.+?)\s+(\d+)\s+psi\b/i);
     if (evMatch) {
       const mm = evMatch[1];
       const dd = evMatch[2];
@@ -5014,8 +5028,9 @@ function parseFiretrolLogText(text) {
       const time = evMatch[4];
       const eventName = evMatch[5].trim();
       const psi = parseInt(evMatch[6], 10);
+      const dt = normalizeEventDt(`${yyyy}-${mm}-${dd}T${time}`);
       events.push({
-        dt: `${yyyy}-${mm}-${dd}T${time}`,
+        dt: dt,
         rawDate: `${dd}-${mm}-${yyyy} ${time}`,
         event: eventName,
         psi: psi,
@@ -5024,10 +5039,11 @@ function parseFiretrolLogText(text) {
     }
   });
 
-  if (events.length > 0) {
-    const sorted = [...events].sort((a, b) => new Date(a.dt) - new Date(b.dt));
+  // Always sort chronologically to handle MarkIIXG circular buffer out-of-order entries
+  const sorted = sortEventsChrono(events);
+  if (sorted.length > 0) {
     meta.pressure = `${sorted[sorted.length - 1].psi} psi`;
-    let foundMode = "Auto";
+    let foundMode = null;
     for (let i = sorted.length - 1; i >= 0; i--) {
       const ev = String(sorted[i].event || "").trim();
       if (/Main\s*Switch/i.test(ev)) {
@@ -5037,9 +5053,15 @@ function parseFiretrolLogText(text) {
       }
     }
     meta.mode = foundMode || "Auto";
+    for (let i = sorted.length - 1; i >= 0; i--) {
+      if (sorted[i].event === "Engine Running") {
+        meta.last_start = sorted[i].rawDate || sorted[i].dt.replace("T", " ");
+        break;
+      }
+    }
   }
 
-  const dedupedEvents = deduplicateEvents(events);
+  const dedupedEvents = sortEventsChrono(deduplicateEvents(sorted));
   return { meta, events: dedupedEvents };
 }
 
@@ -5058,11 +5080,11 @@ window.addEventListener("DOMContentLoaded", async () => {
   try {
     const stored = await getAllEventsFromDB();
     if (stored && stored.length > 0) {
-      CURRENT_EVENTS = deduplicateEvents(stored);
+      CURRENT_EVENTS = sortEventsChrono(deduplicateEvents(stored));
       try {
         const savedMeta = JSON.parse(localStorage.getItem("ai_fpas_log_summary") || "null");
         if (savedMeta) {
-          if (savedMeta.mode === "Off") savedMeta.mode = "Auto";
+          // preserve real mode from log; syncMetadataUIToCurrentSummary recomputes from latest Main Switch
           Object.assign(DEFAULT_LOG_SUMMARY, savedMeta);
           try { localStorage.setItem("ai_fpas_log_summary", JSON.stringify(DEFAULT_LOG_SUMMARY)); } catch (_) {}
         }
@@ -5127,6 +5149,8 @@ function initViewData() {
   DISPLAY_EVENTS = (CURRENT_EVENTS && CURRENT_EVENTS.length > 0) ? CURRENT_EVENTS : [];
 
   if (CURRENT_EVENTS.length > 0) {
+    CURRENT_EVENTS = sortEventsChrono(CURRENT_EVENTS);
+    DISPLAY_EVENTS = CURRENT_EVENTS;
     const dFirst = new Date(CURRENT_EVENTS[0].dt);
     const dLast = new Date(CURRENT_EVENTS[CURRENT_EVENTS.length - 1].dt);
     const sStart = document.getElementById("dateFilterStart");
@@ -5188,7 +5212,7 @@ function resetDateFilter() {
 // ══════════════════════════════════════════════════════════════════
 function analyzeCrankAndRunSessions(eventsList) {
   const dedupedList = deduplicateEvents(eventsList);
-  const sorted = [...dedupedList].sort((a, b) => new Date(a.dt) - new Date(b.dt));
+  const sorted = sortEventsChrono(dedupedList);
 
   let lastSeenCrank = null;
   let lastCrankClearEvent = null;
@@ -5352,9 +5376,9 @@ function syncMetadataUIToCurrentSummary(events) {
   let modeStr = "-";
   if (hasEvents) {
     let foundMode = null;
-    const evList = (Array.isArray(events) && events.length > 0) ? events : (Array.isArray(CURRENT_EVENTS) ? CURRENT_EVENTS : []);
+    const evList = (Array.isArray(CURRENT_EVENTS) && CURRENT_EVENTS.length > 0) ? CURRENT_EVENTS : (Array.isArray(events) ? events : []);
     if (evList.length > 0) {
-      const sorted = [...evList].sort((a, b) => new Date(a.dt) - new Date(b.dt));
+      const sorted = sortEventsChrono(evList);
       for (let i = sorted.length - 1; i >= 0; i--) {
         const ev = String(sorted[i].event || "").trim();
         if (/Main\s*Switch/i.test(ev)) {
@@ -5429,7 +5453,7 @@ function syncMetadataUIToCurrentSummary(events) {
 
 function renderDashboardUI(events) {
   // Deduplicate records to avoid counting duplicate items
-  events = deduplicateEvents(events);
+  events = sortEventsChrono(deduplicateEvents(events));
   const hasEvents = events.length > 0;
   rebuildDynamicMonthPills(typeof CURRENT_EVENTS !== "undefined" ? CURRENT_EVENTS : events);
   syncMetadataUIToCurrentSummary(events);
@@ -5457,6 +5481,13 @@ function renderDashboardUI(events) {
   document.getElementById("kpiTotalEvents").textContent = events.length.toLocaleString();
   document.getElementById("kpiEngineRunning").textContent = engineRunCount;
   document.getElementById("kpiEngineStopped").textContent = engineStopCount;
+  const gsBanner = document.getElementById("gsheetsBannerSummary");
+  if (gsBanner) {
+    const fullEvs = (typeof CURRENT_EVENTS !== "undefined" && Array.isArray(CURRENT_EVENTS) && CURRENT_EVENTS.length > 0) ? CURRENT_EVENTS : events;
+    const fullRuns = (fullEvs === events) ? engineRunCount : analyzeCrankAndRunSessions(fullEvs).sessions.length;
+    gsBanner.innerHTML = hasEvents ? `\u0E41\u0E2A\u0E14\u0E07\u0E1C\u0E25\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E40\u0E2B\u0E15\u0E38\u0E01\u0E32\u0E23\u0E13\u0E4C <b>${fullEvs.length.toLocaleString()} \u0E23\u0E32\u0E22\u0E01\u0E32\u0E23</b>, <b>${fullRuns} \u0E23\u0E2D\u0E1A\u0E01\u0E32\u0E23\u0E40\u0E14\u0E34\u0E19\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07</b> \u0E41\u0E25\u0E30\u0E2A\u0E16\u0E32\u0E19\u0E30 NFPA 25 \u0E1E\u0E23\u0E49\u0E2D\u0E21\u0E0B\u0E34\u0E07\u0E04\u0E4C\u0E01\u0E31\u0E1A Google Sheets` : `\u0E23\u0E2D\u0E19\u0E33\u0E40\u0E02\u0E49\u0E32\u0E44\u0E1F\u0E25\u0E4C Log \u0E08\u0E23\u0E34\u0E07\u0E08\u0E32\u0E01\u0E15\u0E39\u0E49\u0E04\u0E27\u0E1A\u0E04\u0E38\u0E21 MarkIIXG`;
+  }
+  if (typeof renderPlanVsActualChart === "function") setTimeout(renderPlanVsActualChart, 40);
   const lastPsiVal = hasEvents && events[events.length - 1]?.psi ? events[events.length - 1].psi : null;
   const latestPsi = lastPsiVal !== null ? `${lastPsiVal} psi` : "- psi";
   document.getElementById("kpiCurrentPressure").textContent = latestPsi;
@@ -5620,7 +5651,7 @@ function renderRunHistoryModal(eventsList) {
   const crankStats = analyzeCrankAndRunSessions(eventsList);
 
   const pTotal = document.getElementById("modalPumpTotal");
-  if (pTotal) pTotal.textContent = (DEFAULT_LOG_SUMMARY && DEFAULT_LOG_SUMMARY.pump_total && DEFAULT_LOG_SUMMARY.pump_total !== "0:00") ? DEFAULT_LOG_SUMMARY.pump_total : "89:50";
+  if (pTotal) pTotal.textContent = (DEFAULT_LOG_SUMMARY && DEFAULT_LOG_SUMMARY.pump_total && DEFAULT_LOG_SUMMARY.pump_total !== "0:00") ? DEFAULT_LOG_SUMMARY.pump_total : "-";
 
   const pLastC1 = document.getElementById("modalLastCrank1");
   const pLastC1Sub = document.getElementById("modalLastCrank1Sub");
@@ -5628,8 +5659,8 @@ function renderRunHistoryModal(eventsList) {
     pLastC1.textContent = crankStats.lastCrank1Run.durationShort.replace(' นาที', '');
     if (pLastC1Sub) pLastC1Sub.textContent = `${crankStats.lastCrank1Run.durationStr} (${crankStats.crank1Runs.length} รอบ)`;
   } else if (pLastC1) {
-    pLastC1.textContent = "17:24";
-    if (pLastC1Sub) pLastC1Sub.textContent = "17 นาที 24 วินาที (6 รอบ)";
+    pLastC1.textContent = "-";
+    if (pLastC1Sub) pLastC1Sub.textContent = "-";
   }
 
   const pLastC2 = document.getElementById("modalLastCrank2");
@@ -5638,12 +5669,12 @@ function renderRunHistoryModal(eventsList) {
     pLastC2.textContent = crankStats.lastCrank2Run.durationShort.replace(' นาที', '');
     if (pLastC2Sub) pLastC2Sub.textContent = `${crankStats.lastCrank2Run.durationStr} (${crankStats.crank2Runs.length} รอบ)`;
   } else if (pLastC2) {
-    pLastC2.textContent = "08:51";
-    if (pLastC2Sub) pLastC2Sub.textContent = "8 นาที 51 วินาที (8 รอบ)";
+    pLastC2.textContent = "-";
+    if (pLastC2Sub) pLastC2Sub.textContent = "-";
   }
 
   const pCtrl = document.getElementById("modalCtrlHours");
-  if (pCtrl) pCtrl.textContent = (DEFAULT_LOG_SUMMARY && DEFAULT_LOG_SUMMARY.controller_hours && DEFAULT_LOG_SUMMARY.controller_hours !== "-") ? DEFAULT_LOG_SUMMARY.controller_hours : "99999:59";
+  if (pCtrl) pCtrl.textContent = (DEFAULT_LOG_SUMMARY && DEFAULT_LOG_SUMMARY.controller_hours && DEFAULT_LOG_SUMMARY.controller_hours !== "-") ? DEFAULT_LOG_SUMMARY.controller_hours : "-";
 
   const tbody = document.getElementById("modalSessionsTableBody");
   if (!tbody) return;
@@ -5724,87 +5755,177 @@ function renderPlanVsActualChart() {
   const plotW = Math.max(100, w - leftPad - rightPad);
   const plotH = Math.max(50, h - topPad - botPad);
 
-  // 1. Draw horizontal grid lines & Y labels (0% to 100%)
+  // 1. Horizontal grid lines & Y labels (0% to 100%)
   const steps = 10;
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
   ctx.font = '10px sans-serif';
-
   for (let i = 0; i <= steps; i++) {
     const yVal = i * 10;
     const yPos = topPad + plotH - (i / steps) * plotH;
-
-    // Grid line
     ctx.strokeStyle = '#F1F5F9';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(leftPad, yPos);
     ctx.lineTo(w - rightPad, yPos);
     ctx.stroke();
-
-    // Label
     ctx.fillStyle = '#94A3B8';
     ctx.fillText(yVal + '%', leftPad - 8, yPos);
   }
 
-  // 2. Data Definitions based on Period Mode aligned with NFPA 25 Standard
-  const selectedMonth = document.getElementById('pvaMonthSelect')?.value || '2026-11';
+  // 2. Dynamic Data from CURRENT_EVENTS (NFPA 25: 1 test/week, 4 weeks/month = 100%)
+  const TH_MONTHS_SHORT = [
+    '\u0E21.\u0E04.', '\u0E01.\u0E1E.', '\u0E21\u0E35.\u0E04.', '\u0E40\u0E21.\u0E22.',
+    '\u0E1E.\u0E04.', '\u0E21\u0E34.\u0E22.', '\u0E01.\u0E04.', '\u0E2A.\u0E04.',
+    '\u0E01.\u0E22.', '\u0E15.\u0E04.', '\u0E1E.\u0E22.', '\u0E18.\u0E04.'
+  ];
+  const fmtMonthTh = (ym) => {
+    const parts = String(ym).split('-');
+    const y = parseInt(parts[0], 10);
+    const m = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+    return `${TH_MONTHS_SHORT[m]} ${y + 543}`;
+  };
+  const weekOfDay = (d) => Math.min(4, Math.ceil(d / 7));
+
+  const allEvs = (typeof CURRENT_EVENTS !== 'undefined' && Array.isArray(CURRENT_EVENTS) && CURRENT_EVENTS.length > 0)
+    ? sortEventsChrono(CURRENT_EVENTS)
+    : [];
+  const monthSet = new Set();
+  allEvs.forEach(e => {
+    if (e.dt && e.dt.length >= 7) monthSet.add(e.dt.slice(0, 7));
+  });
+  const availMonths = Array.from(monthSet).sort();
+
+  // Dynamically populate month selector dropdown so new months (e.g. Dec 2026) appear automatically
+  const monthSel = document.getElementById('pvaMonthSelect');
+  let selectedMonth = availMonths.length > 0 ? availMonths[availMonths.length - 1] : '';
+  if (monthSel && availMonths.length > 0) {
+    const prevVal = monthSel.value;
+    const prevOpts = Array.from(monthSel.options).map(o => o.value).join(',');
+    const newOpts = availMonths.slice().reverse().join(',');
+    if (prevOpts !== newOpts) {
+      monthSel.innerHTML = availMonths.slice().reverse()
+        .map(m => `<option value="${m}">${fmtMonthTh(m)}</option>`)
+        .join('');
+      if (availMonths.includes(prevVal)) monthSel.value = prevVal;
+      else monthSel.value = availMonths[availMonths.length - 1];
+    }
+    selectedMonth = monthSel.value || availMonths[availMonths.length - 1];
+  }
+
+  const crankStats = (typeof analyzeCrankAndRunSessions === 'function' && allEvs.length > 0)
+    ? analyzeCrankAndRunSessions(allEvs)
+    : { sessions: [] };
+
+  // Build per-month stats (distinct weeks tested & raw run count)
+  const monthStats = {};
+  availMonths.forEach(m => {
+    monthStats[m] = { weeks: new Set(), runs: 0, days: new Set(), maxDay: 0 };
+  });
+  allEvs.forEach(e => {
+    if (!e.dt || e.dt.length < 10) return;
+    const ym = e.dt.slice(0, 7);
+    const d = parseInt(e.dt.slice(8, 10), 10);
+    if (monthStats[ym] && d > monthStats[ym].maxDay) monthStats[ym].maxDay = d;
+  });
+  (crankStats.sessions || []).forEach(s => {
+    const dtStr = s.startDt || '';
+    if (dtStr.length < 10) return;
+    const ym = dtStr.slice(0, 7);
+    const d = parseInt(dtStr.slice(8, 10), 10);
+    if (!monthStats[ym]) monthStats[ym] = { weeks: new Set(), runs: 0, days: new Set(), maxDay: d };
+    monthStats[ym].runs++;
+    monthStats[ym].days.add(d);
+    monthStats[ym].weeks.add(weekOfDay(d));
+  });
+
+  const latestMonth = availMonths.length > 0 ? availMonths[availMonths.length - 1] : '';
   let labels = [];
   let planPts = [];
   let actualPts = [];
-  let insightText = '';
+  let insightText = '\u0E23\u0E2D\u0E19\u0E33\u0E40\u0E02\u0E49\u0E32\u0E44\u0E1F\u0E25\u0E4C Log \u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E04\u0E33\u0E19\u0E27\u0E13\u0E01\u0E23\u0E32\u0E1F';
   let insightBg = 'rgba(16,185,129,0.12)';
   let insightColor = '#047857';
   let insightBorder = 'rgba(16,185,129,0.3)';
 
-  if (currentPvaMode === 'daily') {
-    if (selectedMonth === '2026-11') {
-      labels = ['1 \u0E1E.\u0E22.', '4 \u0E1E.\u0E22.', '7 \u0E1E.\u0E22.', '10 \u0E1E.\u0E22.', '12 \u0E1E.\u0E22.', '14 \u0E1E.\u0E22.', '17 \u0E1E.\u0E22.', '21 \u0E1E.\u0E22.', '24 \u0E1E.\u0E22.', '28 \u0E1E.\u0E22.'];
-      planPts = [0, 0.15, 0.25, 0.35, 0.43, 0.50, 0.60, 0.75, 0.88, 1.0];
-      actualPts = [0, 0.50, 0.50, 0.50, 0.75, 0.75, 0.75];
-      insightText = '\u2705 \u0E1C\u0E25\u0E01\u0E32\u0E23\u0E17\u0E14\u0E2A\u0E2D\u0E1A\u0E08\u0E23\u0E34\u0E07\u0E19\u0E33\u0E2B\u0E19\u0E49\u0E32\u0E41\u0E1C\u0E19 NFPA 25 (+15%)';
-    } else if (selectedMonth === '2026-10') {
-      labels = ['1 \u0E15.\u0E04.', '6 \u0E15.\u0E04.', '10 \u0E15.\u0E04.', '15 \u0E15.\u0E04.', '19 \u0E15.\u0E04.', '22 \u0E15.\u0E04.', '26 \u0E15.\u0E04.', '29 \u0E15.\u0E04.', '31 \u0E15.\u0E04.'];
-      planPts = [0, 0.20, 0.35, 0.50, 0.65, 0.75, 0.88, 0.95, 1.0];
-      actualPts = [0, 0.25, 0.25, 0.25, 0.50, 0.50, 0.50, 0.75, 0.75];
-      insightText = '\u26A0\uFE0F \u0E1C\u0E25\u0E07\u0E32\u0E19\u0E2A\u0E34\u0E49\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19 75% (\u0E02\u0E32\u0E14\u0E01\u0E32\u0E23\u0E17\u0E14\u0E2A\u0E2D\u0E1A 1 \u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4c)';
-      insightBg = 'rgba(245,158,11,0.12)'; insightColor = '#D97706'; insightBorder = 'rgba(245,158,11,0.3)';
-    } else if (selectedMonth === '2026-09') {
-      labels = ['1 \u0E01.\u0E22.', '7 \u0E01.\u0E22.', '14 \u0E01.\u0E22.', '18 \u0E01.\u0E22.', '21 \u0E01.\u0E22.', '25 \u0E01.\u0E22.', '28 \u0E01.\u0E22.', '30 \u0E01.\u0E22.'];
-      planPts = [0, 0.25, 0.50, 0.65, 0.75, 0.88, 0.95, 1.0];
-      actualPts = [0, 0, 0.50, 0.50, 0.50, 0.75, 0.75, 0.75];
-      insightText = '\u26A0\uFE0F \u0E1C\u0E25\u0E07\u0E32\u0E19\u0E2A\u0E34\u0E49\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19 75% (\u0E02\u0E32\u0E14\u0E01\u0E32\u0E23\u0E17\u0E14\u0E2A\u0E2D\u0E1A 1 \u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4c)';
-      insightBg = 'rgba(245,158,11,0.12)'; insightColor = '#D97706'; insightBorder = 'rgba(245,158,11,0.3)';
+  if (availMonths.length > 0 && selectedMonth && monthStats[selectedMonth]) {
+    const st = monthStats[selectedMonth];
+    const [yy, mm] = selectedMonth.split('-').map(Number);
+    const daysInMonth = new Date(yy, mm, 0).getDate();
+    const isLatestMonth = (selectedMonth === latestMonth);
+    const cutoffDay = isLatestMonth ? Math.max(1, Math.min(daysInMonth, st.maxDay || daysInMonth)) : daysInMonth;
+    const mShort = TH_MONTHS_SHORT[Math.max(0, Math.min(11, mm - 1))];
+
+    if (currentPvaMode === 'daily') {
+      const sampleDays = [];
+      for (let d = 1; d <= daysInMonth; d += 3) sampleDays.push(d);
+      if (sampleDays[sampleDays.length - 1] !== daysInMonth) sampleDays.push(daysInMonth);
+      // Include every day that had a test run
+      st.days.forEach(d => { if (!sampleDays.includes(d)) sampleDays.push(d); });
+      sampleDays.sort((a, b) => a - b);
+
+      labels = sampleDays.map(d => `${d} ${mShort}`);
+      planPts = sampleDays.map(d => Math.min(1, Number((weekOfDay(d) * 0.25).toFixed(2))));
+      actualPts = [];
+      sampleDays.forEach(d => {
+        if (d <= cutoffDay) {
+          let wDone = 0;
+          for (let wk = 1; wk <= 4; wk++) {
+            const wkStart = (wk - 1) * 7 + 1;
+            const wkEnd = wk === 4 ? daysInMonth : wk * 7;
+            if (d >= wkStart && Array.from(st.days).some(td => td >= wkStart && td <= Math.min(wkEnd, d))) wDone++;
+          }
+          actualPts.push(wDone / 4);
+        }
+      });
+
+      const pct = Math.round((st.weeks.size / 4) * 100);
+      const expectedWk = weekOfDay(cutoffDay);
+      const expectedPct = expectedWk * 25;
+      if (st.weeks.size >= expectedWk) {
+        insightText = `\u2705 ${fmtMonthTh(selectedMonth)}: \u0E17\u0E14\u0E2A\u0E2D\u0E1A\u0E41\u0E25\u0E49\u0E27 ${st.weeks.size}/4 \u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C (${st.runs} \u0E23\u0E2D\u0E1A) = ${pct}% \u0E15\u0E32\u0E21\u0E40\u0E01\u0E13\u0E11\u0E4C\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C\u0E17\u0E35\u0E48 ${expectedWk}`;
+      } else {
+        insightText = `\u26A0\uFE0F ${fmtMonthTh(selectedMonth)}: \u0E17\u0E14\u0E2A\u0E2D\u0E1A ${st.weeks.size}/4 \u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C (${st.runs} \u0E23\u0E2D\u0E1A) = ${pct}% (\u0E40\u0E1B\u0E49\u0E32\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C ${expectedWk}: ${expectedPct}%)`;
+        insightBg = 'rgba(245,158,11,0.12)'; insightColor = '#D97706'; insightBorder = 'rgba(245,158,11,0.3)';
+      }
+    } else if (currentPvaMode === 'weekly') {
+      labels = [
+        '\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C 1 (1-7)',
+        '\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C 2 (8-14)',
+        '\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C 3 (15-21)',
+        `\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C 4 (22-${daysInMonth})`
+      ];
+      planPts = [0.25, 0.50, 0.75, 1.0];
+      const maxWkToShow = isLatestMonth ? weekOfDay(cutoffDay) : 4;
+      let cum = 0;
+      for (let wk = 1; wk <= maxWkToShow; wk++) {
+        if (st.weeks.has(wk)) cum += 0.25;
+        actualPts.push(cum);
+      }
+      const pct = Math.round((st.weeks.size / 4) * 100);
+      if (st.weeks.size >= maxWkToShow) {
+        insightText = `\u2705 ${fmtMonthTh(selectedMonth)}: \u0E04\u0E23\u0E1A ${st.weeks.size}/${maxWkToShow} \u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C\u0E17\u0E35\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E21\u0E32 (${st.runs} \u0E23\u0E2D\u0E1A) = ${pct}%`;
+      } else {
+        insightText = `\u26A0\uFE0F ${fmtMonthTh(selectedMonth)}: \u0E17\u0E14\u0E2A\u0E2D\u0E1A ${st.weeks.size}/4 \u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C (${st.runs} \u0E23\u0E2D\u0E1A) = ${pct}% (\u0E02\u0E32\u0E14 ${maxWkToShow - st.weeks.size} \u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C)`;
+        insightBg = 'rgba(245,158,11,0.12)'; insightColor = '#D97706'; insightBorder = 'rgba(245,158,11,0.3)';
+      }
     } else {
-      labels = ['1 \u0E2A.\u0E04.', '7 \u0E2A.\u0E04.', '11 \u0E2A.\u0E04.', '15 \u0E2A.\u0E04.', '19 \u0E2A.\u0E04.', '23 \u0E2A.\u0E04.', '27 \u0E2A.\u0E04.', '31 \u0E2A.\u0E04.'];
-      planPts = [0, 0.25, 0.38, 0.50, 0.65, 0.75, 0.88, 1.0];
-      actualPts = [0, 0, 0.25, 0.25, 0.50, 0.50, 1.0, 1.0];
-      insightText = '\u2705 \u0E1A\u0E23\u0E23\u0E25\u0E38\u0E40\u0E01\u0E13\u0E11\u0E4c NFPA 25 \u0E04\u0E23\u0E1A 100% (\u0E17\u0E14\u0E2A\u0E2D\u0E1A 5 \u0E23\u0E2D\u0E1A)';
-    }
-  } else if (currentPvaMode === 'weekly') {
-    labels = ['\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4c 1 (1-7)', '\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4c 2 (8-14)', '\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4c 3 (15-21)', '\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4c 4 (22-28)'];
-    planPts = [0.25, 0.50, 0.75, 1.0];
-    if (selectedMonth === '2026-11') {
-      actualPts = [0.50, 0.75];
-      insightText = '\u2705 \u0E1C\u0E25\u0E07\u0E32\u0E19\u0E2A\u0E30\u0E2A\u0E21 75% \u0E19\u0E33\u0E2B\u0E19\u0E49\u0E32\u0E40\u0E01\u0E13\u0E11\u0E4c\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4c\u0E17\u0E35\u0E48 2 (50%) \u0E2D\u0E22\u0E39\u0E48 +25%';
-    } else if (selectedMonth === '2026-10') {
-      actualPts = [0.25, 0.25, 0.50, 0.75];
-      insightText = '\u26A0\uFE0F \u0E1C\u0E25\u0E07\u0E32\u0E19\u0E2A\u0E34\u0E49\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19 75% (\u0E02\u0E32\u0E14 1 \u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4c)';
-      insightBg = 'rgba(245,158,11,0.12)'; insightColor = '#D97706'; insightBorder = 'rgba(245,158,11,0.3)';
-    } else if (selectedMonth === '2026-09') {
-      actualPts = [0, 0.50, 0.50, 0.75];
-      insightText = '\u26A0\uFE0F \u0E1C\u0E25\u0E07\u0E32\u0E19\u0E2A\u0E34\u0E49\u0E19\u0E40\u0E14\u0E37\u0E2D\u0E19 75% (\u0E02\u0E32\u0E14 1 \u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4c)';
-      insightBg = 'rgba(245,158,11,0.12)'; insightColor = '#D97706'; insightBorder = 'rgba(245,158,11,0.3)';
-    } else {
-      actualPts = [0, 0.25, 0.50, 1.0];
-      insightText = '\u2705 \u0E1A\u0E23\u0E23\u0E25\u0E38\u0E40\u0E01\u0E13\u0E11\u0E4c NFPA 25 \u0E04\u0E23\u0E1A 100% (\u0E17\u0E14\u0E2A\u0E2D\u0E1A\u0E04\u0E23\u0E1A 4 \u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4c)';
+      // Monthly comparison across ALL months present in the log
+      labels = availMonths.map(m => m === latestMonth ? `${fmtMonthTh(m)} (\u0E25\u0E48\u0E32\u0E2A\u0E38\u0E14)` : fmtMonthTh(m));
+      planPts = availMonths.map(() => 1.0);
+      actualPts = availMonths.map(m => Math.min(1, monthStats[m].weeks.size / 4));
+      const ls = monthStats[latestMonth];
+      const lPct = Math.round((ls.weeks.size / 4) * 100);
+      const summaryParts = availMonths.map(m => `${fmtMonthTh(m)} ${monthStats[m].weeks.size}/4`);
+      insightText = `\uD83D\uDCCA \u0E2A\u0E23\u0E38\u0E1B\u0E23\u0E32\u0E22\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C\u0E08\u0E23\u0E34\u0E07: ${summaryParts.join(' \u2022 ')} (${fmtMonthTh(latestMonth)}: ${lPct}%, ${ls.runs} \u0E23\u0E2D\u0E1A)`;
+      if (ls.weeks.size < 4) {
+        insightBg = 'rgba(245,158,11,0.12)'; insightColor = '#D97706'; insightBorder = 'rgba(245,158,11,0.3)';
+      }
     }
   } else {
-    // Monthly comparison across 4 months
-    labels = ['\u0E2A.\u0E04. 2569', '\u0E01.\u0E22. 2569', '\u0E15.\u0E04. 2569', '\u0E1E.\u0E22. 2569 (\u0E1B\u0E31\u0E08\u0E08\u0E38\u0E1A\u0E31\u0E19)'];
-    planPts = [1.0, 1.0, 1.0, 1.0]; // 100% Benchmark standard per NFPA 25
-    actualPts = [1.0, 0.75, 0.75, 0.75]; // Actual verified test compliance
-    insightText = '\u2705 \u0E40\u0E14\u0E37\u0E2D\u0E19 \u0E1E.\u0E22. \u0E17\u0E14\u0E2A\u0E2D\u0E1A\u0E41\u0E25\u0E49\u0E27 3/4 \u0E04\u0E23\u0E31\u0E49\u0E07 (75%) \u0E19\u0E33\u0E2B\u0E19\u0E49\u0E32\u0E40\u0E01\u0E13\u0E11\u0E4c\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4c\u0E17\u0E35\u0E48 2 (50%)';
+    labels = ['-'];
+    planPts = [1.0];
+    actualPts = [0];
   }
 
   // 3. Draw X-axis line & labels
@@ -5833,7 +5954,7 @@ function renderPlanVsActualChart() {
     ctx.fillText(lbl, xPos, topPad + plotH + 8);
   });
 
-  // 4. Draw Line 1: Target Plan (Dotted / Dashed Line in #64748B)
+  // 4. Target Plan (Dashed)
   ctx.save();
   ctx.setLineDash([4, 4]);
   ctx.strokeStyle = '#64748B';
@@ -5848,7 +5969,7 @@ function renderPlanVsActualChart() {
   ctx.stroke();
   ctx.restore();
 
-  // 5. Draw Line 2: Actual Progress (Solid Green Line in #10B981)
+  // 5. Actual Progress (Solid Green)
   ctx.save();
   ctx.strokeStyle = '#10B981';
   ctx.lineWidth = 2.5;
@@ -5861,37 +5982,33 @@ function renderPlanVsActualChart() {
   });
   ctx.stroke();
 
-  // Draw points on Actual line
   actualPts.forEach((v, i) => {
     const x = getX(i);
     const y = getY(v);
     const isLatest = (i === actualPts.length - 1);
-
     ctx.fillStyle = '#10B981';
     ctx.beginPath();
     ctx.arc(x, y, isLatest ? 5.5 : 3.5, 0, Math.PI * 2);
     ctx.fill();
-
-    if (isLatest) {
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      const pctText = Math.round(v * 100) + '%';
+    if (isLatest || currentPvaMode === 'monthly') {
+      if (isLatest) {
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
       ctx.fillStyle = '#047857';
       ctx.font = 'bold 10px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(pctText, x, y - 18);
+      ctx.fillText(Math.round(v * 100) + '%', x, Math.max(12, y - 16));
     }
   });
   ctx.restore();
 
-  // Update footer statistics & insight badge
   const targetEl = document.getElementById('pvaTargetStat');
   const actualEl = document.getElementById('pvaActualStat');
   const badgeEl = document.getElementById('pvaInsightBadge');
-  if (targetEl) targetEl.textContent = Math.round(planPts[planPts.length - 1] * 100) + '%';
-  if (actualEl) actualEl.textContent = Math.round(actualPts[actualPts.length - 1] * 100) + '%';
+  if (targetEl) targetEl.textContent = Math.round((planPts[planPts.length - 1] || 0) * 100) + '%';
+  if (actualEl) actualEl.textContent = Math.round((actualPts[actualPts.length - 1] || 0) * 100) + '%';
   if (badgeEl) {
     badgeEl.textContent = insightText;
     badgeEl.style.background = insightBg;
@@ -6220,7 +6337,7 @@ function performIncrementalImport(existingEvents, incomingEvents, machineSn, mod
   const totalInFile = incomingEvents.length;
 
   if (mode === "replace") {
-    const dedupedIncoming = deduplicateEvents(incomingEvents);
+    const dedupedIncoming = sortEventsChrono(deduplicateEvents(incomingEvents));
     return {
       mode: "replace",
       totalInFile: totalInFile,
@@ -6234,17 +6351,25 @@ function performIncrementalImport(existingEvents, incomingEvents, machineSn, mod
 
   const baseSn = machineSn || (existingEvents[0]?.sn) || "00-574-537-03RE";
 
-  // Build lookup index of existing events
+  // Build lookup indexes of existing events (both exact and second-level normalized to handle
+  // fractional-second differences between EMBEDDED_EVENTS and raw MarkIIXG .TXT files)
   const exactSet = new Set();
   const identMap = new Map();
+  const secPool = new Map(); // secKey -> count of existing unmatched events lacking ms precision
 
   existingEvents.forEach(item => {
     const itemSn = item.sn || baseSn;
-    const exactKey = `${itemSn}|${item.dt}|${item.event}|${item.psi}`;
-    const identKey = `${itemSn}|${item.dt}|${item.event}`;
+    const normDt = normalizeEventDt(item.dt);
+    const secDt = normDt.slice(0, 19);
+    const exactKey = `${itemSn}|${normDt}|${item.event}|${item.psi}`;
+    const identKey = `${itemSn}|${secDt}|${item.event}`;
     exactSet.add(exactKey);
     if (!identMap.has(identKey)) {
       identMap.set(identKey, item);
+    }
+    if (normDt.length === 19) {
+      const secKey = `${itemSn}|${secDt}|${item.event}|${item.psi}`;
+      secPool.set(secKey, (secPool.get(secKey) || 0) + 1);
     }
   });
 
@@ -6255,8 +6380,11 @@ function performIncrementalImport(existingEvents, incomingEvents, machineSn, mod
 
   incomingEvents.forEach(item => {
     const itemSn = item.sn || baseSn;
-    const exactKey = `${itemSn}|${item.dt}|${item.event}|${item.psi}`;
-    const identKey = `${itemSn}|${item.dt}|${item.event}`;
+    const normDt = normalizeEventDt(item.dt);
+    const secDt = normDt.slice(0, 19);
+    const exactKey = `${itemSn}|${normDt}|${item.event}|${item.psi}`;
+    const secKey = `${itemSn}|${secDt}|${item.event}|${item.psi}`;
+    const identKey = `${itemSn}|${secDt}|${item.event}`;
 
     // Deduplicate repeated items within the file itself
     if (incomingSeenKeys.has(exactKey)) {
@@ -6265,29 +6393,36 @@ function performIncrementalImport(existingEvents, incomingEvents, machineSn, mod
     }
     incomingSeenKeys.add(exactKey);
 
-    // Exact duplicate check against existing database: skip immediately without saving duplicates
+    // Exact duplicate check against existing database
     if (exactSet.has(exactKey)) {
       skippedDupes++;
       return;
     }
 
-    // Conflict check: same SN, date, time and event name, but different PSI value!
+    // Second-level match against existing records saved without fractional seconds (prevents doubling!)
+    const poolCount = secPool.get(secKey) || 0;
+    if (poolCount > 0) {
+      secPool.set(secKey, poolCount - 1);
+      skippedDupes++;
+      return;
+    }
+
+    // Conflict check: same SN, date-second and event name, but different PSI value
     if (identMap.has(identKey)) {
       const existingItem = identMap.get(identKey);
       if (Number(existingItem.psi) !== Number(item.psi)) {
         conflicts.push({
           existing: existingItem,
           incoming: item,
-          reason: `แรงดัน PSI ไม่ตรงกัน (ฐานข้อมูลเดิม: ${existingItem.psi} psi | ไฟล์นำเข้า: ${item.psi} psi)`
+          reason: `\u0E41\u0E23\u0E07\u0E14\u0E31\u0E19 PSI \u0E44\u0E21\u0E48\u0E15\u0E23\u0E07\u0E01\u0E31\u0E19 (\u0E10\u0E32\u0E19\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E40\u0E14\u0E34\u0E21: ${existingItem.psi} psi | \u0E44\u0E1F\u0E25\u0E4C\u0E19\u0E33\u0E40\u0E02\u0E49\u0E32: ${item.psi} psi)`
         });
-        // Condition: หากพบรายการที่มีรหัสและเวลาเดียวกันแต่ค่าข้อมูลแตกต่างกัน ให้แยกเป็นรายการรอตรวจสอบ ไม่เขียนทับอัตโนมัติ
         return;
       }
     }
 
-    // Brand new record: add to database without deleting or overwriting old records
     const newItem = {
       ...item,
+      dt: normDt,
       sn: itemSn,
       id: existingEvents.length + addedNew.length + 1
     };
@@ -6296,7 +6431,7 @@ function performIncrementalImport(existingEvents, incomingEvents, machineSn, mod
     identMap.set(identKey, newItem);
   });
 
-  const mergedEvents = [...existingEvents, ...addedNew].sort((a, b) => new Date(a.dt) - new Date(b.dt));
+  const mergedEvents = sortEventsChrono([...existingEvents, ...addedNew]);
 
   return {
     mode: "incremental",
