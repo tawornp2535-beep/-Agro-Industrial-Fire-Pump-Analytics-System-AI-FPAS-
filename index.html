@@ -5214,75 +5214,44 @@ function analyzeCrankAndRunSessions(eventsList) {
   const dedupedList = deduplicateEvents(eventsList);
   const sorted = sortEventsChrono(dedupedList);
 
-  let lastSeenCrank = null;
-  let lastCrankClearEvent = null;
+  let activeCrank = null;
+  let activeStartEv = null;
+  let activeHasEngRun = false;
+  let activeEngRunDt = null;
+  let activePsi = 0;
   let crank1Count = 0;
   let crank2Count = 0;
+  let engineRunningEventCount = 0;
   const sessions = [];
 
-  for (let i = 0; i < sorted.length; i++) {
-    const ev = sorted[i].event;
-    if (ev === "Manual Crank 1" || ev.includes("Manual Crank 1")) {
-      // "Manual Crank 1 Clear" marks the ON start of the current crank cycle
-      if (ev.includes("Clear")) {
-        lastSeenCrank = "Crank 1";
-        lastCrankClearEvent = sorted[i];
-      } else {
-        lastSeenCrank = "Crank 1";
-        crank1Count++;
-      }
-    } else if (ev === "Manual Crank 2" || ev.includes("Manual Crank 2")) {
-      if (ev.includes("Clear")) {
-        lastSeenCrank = "Crank 2";
-        lastCrankClearEvent = sorted[i];
-      } else {
-        lastSeenCrank = "Crank 2";
-        crank2Count++;
-      }
-    } else if (ev === "Main Switch Off") {
-      // Clear previous crank state on Main Switch Off so aborted cranks never leak into the next ON/OFF cycle
-      lastSeenCrank = null;
-      lastCrankClearEvent = null;
-    } else if (ev === "Engine Stopped") {
-      lastCrankClearEvent = null;
-    } else if (ev === "Engine Running") {
-      // Avoid counting consecutive Engine Running without a stop
-      if (sessions.length > 0 && !sessions[sessions.length - 1].stopDt) {
-        continue;
-      }
-      const crankType = lastSeenCrank || "Auto";
-      const startEv = lastCrankClearEvent || sorted[i];
-      const startDt = startEv.dt;
-      const startRaw = startEv.rawDate || startDt.replace('T', ' ');
-      const psi = sorted[i].psi;
+  const finalizeSession = (stopEv) => {
+    if (!activeStartEv) return;
+    const startDt = activeStartEv.dt;
+    const startRaw = activeStartEv.rawDate || startDt.replace('T', ' ');
+    let stopDt = null;
+    let stopRaw = "-";
+    let durationSec = 0;
+    let durationStr = "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E17\u0E33\u0E07\u0E32\u0E19";
+    let durationShort = "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E17\u0E33\u0E07\u0E32\u0E19";
 
-      let stopDt = null;
-      let stopRaw = "-";
-      let durationSec = 0;
-      let durationStr = "กำลังทำงาน";
-      let durationShort = "กำลังทำงาน";
+    if (stopEv) {
+      stopDt = stopEv.dt;
+      stopRaw = stopEv.rawDate || stopDt.replace('T', ' ');
+      const diffMs = new Date(stopDt) - new Date(startDt);
+      durationSec = Math.max(1, Math.round(diffMs / 1000));
+      const m = Math.floor(durationSec / 60);
+      const s = durationSec % 60;
+      durationStr = `${m} \u0E19\u0E32\u0E17\u0E35 ${s} \u0E27\u0E34\u0E19\u0E32\u0E17\u0E35`;
+      durationShort = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} \u0E19\u0E32\u0E17\u0E35`;
+    }
 
-      for (let j = i + 1; j < sorted.length; j++) {
-        const nev = sorted[j].event;
-        if (nev === "Engine Stopped" || nev === "Main Switch Off") {
-          stopDt = sorted[j].dt;
-          stopRaw = sorted[j].rawDate || stopDt.replace('T', ' ');
-          const diffMs = new Date(stopDt) - new Date(startDt);
-          durationSec = Math.max(1, Math.round(diffMs / 1000));
-          const m = Math.floor(durationSec / 60);
-          const s = durationSec % 60;
-          durationStr = `${m} นาที ${s} วินาที`;
-          durationShort = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} นาที`;
-          break;
-        }
-        if (nev === "Engine Running") {
-          break;
-        }
-      }
-
+    // Keep session if controller logged Engine Running, OR if Manual Crank 1/2 ran >= 120s before Main Switch Off
+    // (MarkIIXG sometimes omits Engine Running on the first crank cycle of a 2-battery test)
+    const shouldKeep = activeHasEngRun || (!stopEv && activeStartEv) || (durationSec >= 120);
+    if (shouldKeep) {
       sessions.push({
         idx: sessions.length + 1,
-        crank: crankType,
+        crank: activeCrank || "Auto",
         startDt,
         startRaw,
         stopDt,
@@ -5290,34 +5259,96 @@ function analyzeCrankAndRunSessions(eventsList) {
         durationSec,
         durationStr,
         durationShort,
-        psi
+        psi: activePsi,
+        hasEngineRunning: activeHasEngRun,
+        engineRunDt: activeEngRunDt,
+        source: activeHasEngRun ? "Engine Running" : "Crank->Off"
       });
-
-      lastSeenCrank = null;
-      lastCrankClearEvent = null;
     }
+
+    activeCrank = null;
+    activeStartEv = null;
+    activeHasEngRun = false;
+    activeEngRunDt = null;
+    activePsi = 0;
+  };
+
+  for (let i = 0; i < sorted.length; i++) {
+    const item = sorted[i];
+    const ev = String(item.event || "").trim();
+
+    if (ev.includes("Manual Crank 1")) {
+      if (ev.includes("Clear")) {
+        activeCrank = "Crank 1";
+        if (!activeHasEngRun) {
+          activeStartEv = item;
+          activePsi = item.psi;
+        }
+      } else {
+        crank1Count++;
+        if (!activeHasEngRun) {
+          activeCrank = "Crank 1";
+          activeStartEv = item;
+          activePsi = item.psi;
+        }
+      }
+    } else if (ev.includes("Manual Crank 2")) {
+      if (ev.includes("Clear")) {
+        activeCrank = "Crank 2";
+        if (!activeHasEngRun) {
+          activeStartEv = item;
+          activePsi = item.psi;
+        }
+      } else {
+        crank2Count++;
+        if (!activeHasEngRun) {
+          activeCrank = "Crank 2";
+          activeStartEv = item;
+          activePsi = item.psi;
+        }
+      }
+    } else if (ev === "Engine Running") {
+      engineRunningEventCount++;
+      if (!activeHasEngRun) {
+        if (!activeStartEv) {
+          activeStartEv = item;
+        }
+        activePsi = item.psi;
+        activeHasEngRun = true;
+        activeEngRunDt = item.dt;
+      }
+    } else if (ev === "Main Switch Off" || ev === "Engine Stopped") {
+      if (activeStartEv) {
+        finalizeSession(item);
+      } else {
+        activeCrank = null;
+      }
+    }
+  }
+
+  // Trailing open session
+  if (activeStartEv && activeHasEngRun) {
+    finalizeSession(null);
   }
 
   const crank1Runs = sessions.filter(s => s.crank === "Crank 1");
   const crank2Runs = sessions.filter(s => s.crank === "Crank 2");
-
   const lastCrank1Run = crank1Runs.length > 0 ? crank1Runs[crank1Runs.length - 1] : null;
   const lastCrank2Run = crank2Runs.length > 0 ? crank2Runs[crank2Runs.length - 1] : null;
 
   return {
     sessions,
-    crank1Count,
-    crank2Count,
-    totalCrankCount: crank1Count + crank2Count,
     crank1Runs,
     crank2Runs,
     lastCrank1Run,
-    lastCrank2Run
+    lastCrank2Run,
+    crank1Count,
+    crank2Count,
+    totalCrankCount: crank1Count + crank2Count,
+    engineRunningEventCount
   };
 }
 
-// ══════════════════════════════════════════════════════════════════
-//  5. Render Dashboard UI
 // ══════════════════════════════════════════════════════════════════
 function rebuildDynamicMonthPills(allEvents) {
   const container = document.getElementById("monthPillsContainer");
@@ -5514,7 +5545,7 @@ function renderDashboardUI(events) {
       kpiLastEl.textContent = "ยังไม่มีรอบเดินเครื่อง (คลิกดูรอบ)";
     } else {
       const c1Text = crankStats.lastCrank1Run ? crankStats.lastCrank1Run.durationShort : "-";
-      const c2Text = crankStats.lastCrank2Run ? crankStats.lastCrank2Run.durationShort : (DEFAULT_LOG_SUMMARY.pump_last && DEFAULT_LOG_SUMMARY.pump_last !== "-" ? DEFAULT_LOG_SUMMARY.pump_last + " ชม." : "-");
+      const c2Text = crankStats.lastCrank2Run ? crankStats.lastCrank2Run.durationShort : "-";
       kpiLastEl.textContent = `ล่าสุด C1: ${c1Text} | C2: ${c2Text}`;
     }
   }
@@ -6874,14 +6905,15 @@ function renderSystemEventsDashboard() {
   const sysEvents = CURRENT_EVENTS.filter(e => e.event !== "Pressure Log");
   const crankStats = analyzeCrankAndRunSessions(CURRENT_EVENTS);
 
-  const runCount = sysEvents.filter(e => e.event === "Engine Running").length;
-  const stopCount = sysEvents.filter(e => e.event === "Engine Stopped").length;
-  const modeCount = sysEvents.filter(e => e.event.includes("Switch") || e.event.includes("Mode")).length;
+  const runCount = crankStats.sessions.length;
+  const stopCount = crankStats.sessions.filter(s => s.stopDt).length;
+  const rawRunCount = sysEvents.filter(e => e.event === "Engine Running").length;
+  const modeCount = sysEvents.filter(e => e.event.startsWith("Main Switch")).length;
 
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   setTxt("evKpiTotal", sysEvents.length.toLocaleString());
   setTxt("evKpiRunStop", `${runCount} / ${stopCount}`);
-  setTxt("evKpiRunStopSub", sysEvents.length > 0 ? (runCount === stopCount ? "ครั้ง (สมดุลครบทุกคู่)" : "ครั้ง (มีรอบที่ยังไม่สมบูรณ์)") : "รอนำเข้าไฟล์ Log");
+  setTxt("evKpiRunStopSub", sysEvents.length > 0 ? (runCount === stopCount ? `รอบ (สัญญาณ Engine Running ดิบ ${rawRunCount} ครั้ง)` : `รอบ (มีรอบที่ยังไม่สมบูรณ์ • ดิบ ${rawRunCount})`) : "รอนำเข้าไฟล์ Log");
   setTxt("evKpiModeSwitch", modeCount.toLocaleString());
   setTxt("evKpiCrank", crankStats.totalCrankCount.toLocaleString());
   setTxt("evKpiCrankSub", `Crank 1: ${crankStats.crank1Count} | Crank 2: ${crankStats.crank2Count} ครั้ง`);
@@ -7240,7 +7272,7 @@ function renderOperationSummaryDashboard() {
       const [yy, mm] = key.split("-");
       const label = `${monthNamesTh[Math.max(0, Math.min(11, parseInt(mm, 10) - 1))]} ${yy}`;
       const mEv = CURRENT_EVENTS.filter(e => e.dt && e.dt.startsWith(key));
-      const mRuns = mEv.filter(e => e.event === "Engine Running").length;
+      const mRuns = crankStats.sessions.filter(s => s.startDt && s.startDt.startsWith(key)).length;
       const mCranks = mEv.filter(e => e.event.includes("Crank") && !e.event.includes("Clear")).length;
       const mPsi = mEv.filter(e => e.psi > 0).map(e => e.psi);
       const avg = mPsi.length ? (mPsi.reduce((a, b) => a + b, 0) / mPsi.length).toFixed(1) : "-";
@@ -8019,7 +8051,17 @@ function renderNFPADashboard(shouldSaveState = false) {
         const sTime = cfg.scheduledTime || "14:30";
         cr.scheduledDate = effectiveNextDateStr;
         cr.frequencyDays = freqDays;
+        const prevRoundId = cr.roundId;
         cr.roundId = `ROUND-${effectiveNextDateStr}-${sTime.replace(":", "")}`;
+        if (prevRoundId !== cr.roundId) {
+          cr.verified = false;
+          cr.verifiedAt = null;
+          cr.verifiedBy = null;
+          cr.lineReportSent = false;
+          cr.lineReportRealPush = false;
+          cr.lineReportSentAt = null;
+          cr.lineReportMessageId = null;
+        }
         if (prevDate !== effectiveNextDateStr || prevFreq !== freqDays) {
           const todayMid = new Date();
           const todayLocal = `${todayMid.getFullYear()}-${String(todayMid.getMonth() + 1).padStart(2, "0")}-${String(todayMid.getDate()).padStart(2, "0")}`;

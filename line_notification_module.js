@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ============================================================================
  * AI-FPAS: LINE Official Account (LINE OA) & LINE Messaging API Module (v3)
  * ============================================================================
@@ -129,27 +129,27 @@
       testRoundsHistory: [
         {
           roundId: "ROUND-2026-11-19-2330",
-          verifiedBy: "à¸™à¸²à¸¢à¸–à¸²à¸§à¸£ à¹„à¸žà¸£à¸ªà¸´à¸—à¸˜à¸´à¹Œ",
+          verifiedBy: "นายถาวร ไพรสิทธิ์",
           logFileName: "12.11.2569.TXT",
-          durationText: "8 à¸™à¸²à¸—à¸µ 51 à¸§à¸´à¸™à¸²à¸—à¸µ",
+          durationText: "8 นาที 51 วินาที",
           runStartDt: "2026-11-12 11:12:32.78",
           b1Text: "14.3 V / 5.0 A (233 V~)",
           b2Text: "13.4 V / 0.2 A (233 V~)",
-          pressureText: "à¹€à¸‰à¸¥à¸µà¹ˆà¸¢ 153 psi (à¸•à¹ˆà¸³à¸ªà¸¸à¸” 153 psi / à¸ªà¸¹à¸‡à¸ªà¸¸à¸” 153 psi)",
+          pressureText: "เฉลี่ย 153 psi (ต่ำสุด 153 psi / สูงสุด 153 psi)",
           lineReportMessageId: "LINE-FLEX-ROUND-2026-11-19-2330-371456",
-          evaluationResult: "à¹€à¸à¸“à¸‘à¹Œà¸‚à¸±à¹‰à¸™à¸•à¹ˆà¸³à¸—à¸µà¹ˆà¸à¸³à¸«à¸™à¸” (WARNING / ATTENTION) (à¸£à¸°à¸¢à¸°à¹€à¸§à¸¥à¸²à¹€à¸”à¸´à¸™à¹€à¸„à¸£à¸·à¹ˆà¸­à¸‡ (8 à¸™à¸²à¸—à¸µ 51 à¸§à¸´à¸™à¸²à¸—à¸µ) à¸™à¹‰à¸­à¸¢à¸à¸§à¹ˆà¸²à¹€à¸à¸“à¸‘à¹Œà¸‚à¸±à¹‰à¸™à¸•à¹ˆà¸³à¸—à¸µà¹ˆà¸à¸³à¸«à¸™à¸” (15 à¸™à¸²à¸—à¸µ) â€¢ à¹à¸£à¸‡à¸”à¸±à¸™à¸£à¸°à¸šà¸šà¸™à¹‰à¸³à¸›à¸à¸•à¸´ (à¹€à¸‰à¸¥à¸µà¹ˆà¸¢ 153 psi â‰¥ 140 psi) â€¢ à¸à¸£à¸°à¹à¸ªà¸Šà¸²à¸£à¹Œà¸ˆà¹à¸šà¸•à¹€à¸•à¸­à¸£à¸µà¹ˆà¸ªà¸¹à¸‡à¸à¸§à¹ˆà¸²à¹€à¸à¸“à¸‘à¹Œ 4.5 A (à¸„à¸§à¸£à¸•à¸£à¸§à¸ˆà¹€à¸Šà¹‡à¸à¸ªà¸ à¸²à¸žà¹à¸šà¸•à¹€à¸•à¸­à¸£à¸µà¹ˆ) â€¢ à¹„à¸¡à¹ˆà¸žà¸šà¹€à¸«à¸•à¸¸à¸à¸²à¸£à¸“à¹Œ Alarm à¸«à¸£à¸·à¸­ Fault)"
+          evaluationResult: "ผ่านแบบมีข้อสังเกต (WARNING / ATTENTION) (8 นาที 51 วินาที < 15 นาที • เฉลี่ย 153 psi ≥ 140 psi • Charge > 4.5 A • No Alarm/Fault)"
         },
         {
           roundId: "ROUND-2026-11-11-2330",
-          verifiedBy: "à¸™à¸²à¸¢à¸–à¸²à¸§à¸£ à¹„à¸žà¸£à¸ªà¸´à¸—à¸˜à¸´à¹Œ",
+          verifiedBy: "นายถาวร ไพรสิทธิ์",
           logFileName: "04.11.2569.TXT",
-          durationText: "18 à¸™à¸²à¸—à¸µ 41 à¸§à¸´à¸™à¸²à¸—à¸µ",
+          durationText: "18 นาที 41 วินาที",
           runStartDt: "2026-11-04 14:44:06.91",
           b1Text: "12.9 V / 0.3 A (236 V~)",
           b2Text: "14.5 V / 4.7 A (237 V~)",
-          pressureText: "à¹€à¸‰à¸¥à¸µà¹ˆà¸¢ 153 psi (à¸•à¹ˆà¸³à¸ªà¸¸à¸” 153 psi / à¸ªà¸¹à¸‡à¸ªà¸¸à¸” 153 psi)",
+          pressureText: "เฉลี่ย 153 psi (ต่ำสุด 153 psi / สูงสุด 153 psi)",
           lineReportMessageId: "LINE-FLEX-ROUND-2026-11-11-2330-185280",
-          evaluationResult: "à¸œà¹ˆà¸²à¸™à¹à¸šà¸šà¸¡à¸µà¸‚à¹‰à¸­à¸ªà¸±à¸‡à¹€à¸à¸• (WARNING / ATTENTION) (à¸£à¸°à¸¢à¸°à¹€à¸§à¸¥à¸²à¹€à¸”à¸´à¸™à¹€à¸„à¸£à¸·à¹ˆà¸­à¸‡à¸œà¹ˆà¸²à¸™à¹€à¸à¸“à¸‘à¹Œ (18 à¸™à¸²à¸—à¸µ 41 à¸§à¸´à¸™à¸²à¸—à¸µ â‰¥ 15 à¸™à¸²à¸—à¸µ) â€¢ à¹à¸£à¸‡à¸”à¸±à¸™à¸£à¸°à¸šà¸šà¸™à¹‰à¸³à¸›à¸à¸•à¸´ (à¹€à¸‰à¸¥à¸µà¹ˆà¸¢ 153 psi â‰¥ 140 psi) â€¢ à¸à¸£à¸°à¹à¸ªà¸Šà¸²à¸£à¹Œà¸ˆà¹à¸šà¸•à¹€à¸•à¸­à¸£à¸µà¹ˆà¸ªà¸¹à¸‡à¸à¸§à¹ˆà¸²à¹€à¸à¸“à¸‘à¹Œ 4.5 A (à¸„à¸§à¸£à¸•à¸£à¸§à¸ˆà¹€à¸Šà¹‡à¸à¸ªà¸ à¸²à¸žà¹à¸šà¸•à¹€à¸•à¸­à¸£à¸µà¹ˆ) â€¢ à¹„à¸¡à¹ˆà¸žà¸šà¹€à¸«à¸•à¸¸à¸à¸²à¸£à¸“à¹Œ Alarm à¸«à¸£à¸·à¸­ Fault)"
+          evaluationResult: "ผ่านแบบมีข้อสังเกต (WARNING / ATTENTION) (18 นาที 41 วินาที ≥ 15 นาที • เฉลี่ย 153 psi ≥ 140 psi • Charge > 4.5 A • No Alarm/Fault)"
         }
       ]
     };
@@ -754,6 +754,9 @@
       if (/Model:\s*(.+)/i.test(line)) {
         strictMeta.hasModelInFile = true;
         strictMeta.model = line.match(/Model:\s*(.+)/i)[1].trim();
+      } else if (!strictMeta.hasModelInFile && /^\s*(MarkII[A-Za-z0-9\-]*)\s*:/i.test(line)) {
+        strictMeta.hasModelInFile = true;
+        strictMeta.model = line.match(/^\s*(MarkII[A-Za-z0-9\-]*)\s*:/i)[1].trim();
       }
       if (/B1\s+([\d\.]+)\s*V\s+([\d\.]+)\s*A(?:\s+([\d\.]+)\s*V~)?/i.test(line)) {
         const m = line.match(/B1\s+([\d\.]+)\s*V\s+([\d\.]+)\s*A(?:\s+([\d\.]+)\s*V~)?/i);
@@ -769,15 +772,15 @@
         strictMeta.b2_a = parseFloat(m[2]);
         strictMeta.b2_ac = m[3] ? parseFloat(m[3]) : null;
       }
-      if (/Pump Total\s+([\d:]+)/i.test(line)) {
+      if (/^\s*Pump\s*Total\b[^\d\r\n]*([\d:]+)/i.test(line)) {
         strictMeta.hasPumpTotalInFile = true;
-        strictMeta.pump_total = line.match(/Pump Total\s+([\d:]+)/i)[1].trim();
+        strictMeta.pump_total = line.match(/^\s*Pump\s*Total\b[^\d\r\n]*([\d:]+)/i)[1].trim();
       }
-      if (/Pump Last\s+([\d:]+)/i.test(line)) {
+      if (/^\s*Pump\s*Last\b[^\d\r\n]*([\d:]+)/i.test(line)) {
         strictMeta.hasPumpLastInFile = true;
-        strictMeta.pump_last = line.match(/Pump Last\s+([\d:]+)/i)[1].trim();
+        strictMeta.pump_last = line.match(/^\s*Pump\s*Last\b[^\d\r\n]*([\d:]+)/i)[1].trim();
       }
-      if (/^(\d{2})-(\d{2})-(\d{4})\s+(\d{2}:\d{2}:\d{2}(?:\.\d+)?)\s+(.+?)\s{2,}(\d+)\s+psi/.test(line)) {
+      if (/^\s*(\d{2})-(\d{2})-(\d{4})\s+(\d{2}:\d{2}:\d{2}(?:\.\d+)?)\s+(.+?)\s+(\d+)\s+psi\b/i.test(line)) {
         strictMeta.rawEventCount++;
       }
     });
@@ -810,7 +813,7 @@
         let hasManualSwitch = false;
         let hasTestSignal = false;
 
-        for (let k = i - 1; k >= Math.max(0, i - 15); k--) {
+        for (let k = i - 1; k >= Math.max(0, i - 100); k--) {
           const pev = sorted[k];
           if (pev.event.includes("Main Switch Off") || pev.event === "Engine Stopped") {
             break;
@@ -821,9 +824,9 @@
             if (!crankClearDt && (pev.event.includes("Manual Crank 1 Clear") || pev.event.includes("Manual Crank 2 Clear"))) {
               crankClearDt = pev.dt;
             }
-            if (!crankUsed && pev.event.includes("Manual Crank 1") && !pev.event.includes("Clear")) {
+            if (!crankUsed && pev.event.includes("Manual Crank 1")) {
               crankUsed = "Manual Crank 1 (Battery 1)";
-            } else if (!crankUsed && pev.event.includes("Manual Crank 2") && !pev.event.includes("Clear")) {
+            } else if (!crankUsed && pev.event.includes("Manual Crank 2")) {
               crankUsed = "Manual Crank 2 (Battery 2)";
             }
             if (pev.event.includes("Main Switch Manual")) {
@@ -864,11 +867,13 @@
           }
         }
 
-        const stopIdx = stopDt ? sorted.findIndex(x => x.dt === stopDt && x.event === "Engine Stopped") : -1;
+        const stopIdx = stopDt
+          ? sorted.findIndex(x => x.dt === stopDt && (x.event === "Engine Stopped" || x.event.includes("Main Switch Off")))
+          : -1;
         let returnedToAuto = false;
         if (stopIdx > -1) {
           const stopMs = new Date(stopDt).getTime();
-          for (let m = stopIdx + 1; m < Math.min(sorted.length, stopIdx + 15); m++) {
+          for (let m = stopIdx + 1; m < Math.min(sorted.length, stopIdx + 20); m++) {
             const aev = sorted[m];
             if ((new Date(aev.dt).getTime() - stopMs) / 60000 <= 10) {
               runWindowEvents.push(aev);
@@ -940,6 +945,72 @@
           rawEventCountInWindow: runWindowEvents.length
         });
       }
+    }
+
+    // Second pass: capture Manual Crank 1/2 -> Main Switch Off/Engine Stopped cycles >= 120s
+    // where MarkIIXG omitted the Engine Running event (common on the first battery of a 2-battery test)
+    const crankOnlyRuns = [];
+    let cCrank = null, cStartEv = null, cHasER = false;
+    for (let i = 0; i < sorted.length; i++) {
+      const item = sorted[i];
+      const evName = String(item.event || "").trim();
+      if (evName.includes("Manual Crank 1")) {
+        if (!cHasER) { cCrank = "Manual Crank 1 (Battery 1)"; cStartEv = item; }
+      } else if (evName.includes("Manual Crank 2")) {
+        if (!cHasER) { cCrank = "Manual Crank 2 (Battery 2)"; cStartEv = item; }
+      } else if (evName === "Engine Running") {
+        if (cStartEv) cHasER = true;
+      } else if (evName === "Main Switch Off" || evName === "Engine Stopped") {
+        if (cStartEv && cCrank && !cHasER) {
+          const sDt = cStartEv.dt;
+          const eDt = item.dt;
+          const dSec = Math.round((new Date(eDt) - new Date(sDt)) / 1000);
+          if (dSec >= 120) {
+            const sMs = new Date(sDt).getTime();
+            const eMs = new Date(eDt).getTime();
+            const overlaps = allRuns.some(r => {
+              const rs = new Date(r.startDt).getTime();
+              const re = r.stopDt ? new Date(r.stopDt).getTime() : rs;
+              return rs <= eMs && re >= sMs;
+            });
+            if (!overlaps) {
+              const dDateOnly = sDt.slice(0, 10);
+              const mm = Math.floor(dSec / 60), ss = dSec % 60;
+              const returnedAuto = sorted.slice(i + 1, Math.min(sorted.length, i + 20)).some(aev =>
+                ((new Date(aev.dt).getTime() - eMs) / 60000 <= 10) && aev.event.includes("Main Switch Auto")
+              );
+              const evList = ["Main Switch Manual", cCrank, "Crank->Off >= 2 min"];
+              if (returnedAuto) evList.push("\u0E04\u0E37\u0E19\u0E2A\u0E27\u0E34\u0E15\u0E0A\u0E4C\u0E01\u0E25\u0E31\u0E1A Main Switch Auto \u0E2B\u0E25\u0E31\u0E07\u0E08\u0E1A");
+              crankOnlyRuns.push({
+                runId: `RUN-${sDt.replace(/[^0-9]/g, "").slice(0, 14)}`,
+                startDt: sDt,
+                stopDt: eDt,
+                startDateOnly: dDateOnly,
+                durationSec: dSec,
+                durationText: `${mm} \u0E19\u0E32\u0E17\u0E35 ${ss} \u0E27\u0E34\u0E19\u0E32\u0E17\u0E35`,
+                crankUsed: cCrank,
+                returnedToAuto: returnedAuto,
+                isTestRun: true,
+                matchesScheduledDate: Boolean(scheduledDateStr && dDateOnly === scheduledDateStr),
+                classification: `\u0E01\u0E32\u0E23\u0E40\u0E14\u0E34\u0E19\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E17\u0E14\u0E2A\u0E2D\u0E1A (\u0E15\u0E23\u0E27\u0E08\u0E08\u0E32\u0E01 ${cCrank} \u2192 Off \u2265 2 \u0E19\u0E32\u0E17\u0E35)`,
+                evidenceList: evList,
+                minPsi: !isNaN(cStartEv.psi) ? cStartEv.psi : null,
+                maxPsi: !isNaN(cStartEv.psi) ? cStartEv.psi : null,
+                avgPsi: !isNaN(cStartEv.psi) ? cStartEv.psi : null,
+                startPsi: !isNaN(cStartEv.psi) ? cStartEv.psi : null,
+                alarms: [],
+                rawEventCountInWindow: 2,
+                hasEngineRunning: false
+              });
+            }
+          }
+        }
+        cCrank = null; cStartEv = null; cHasER = false;
+      }
+    }
+    if (crankOnlyRuns.length > 0) {
+      allRuns.push(...crankOnlyRuns);
+      allRuns.sort((a, b) => new Date(a.startDt) - new Date(b.startDt));
     }
 
     const matchedTestRuns = allRuns.filter(r => r.matchesScheduledDate && r.isTestRun);

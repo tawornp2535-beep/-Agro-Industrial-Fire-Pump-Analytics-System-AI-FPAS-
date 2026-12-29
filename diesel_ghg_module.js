@@ -206,6 +206,40 @@ function computeDieselAndGHGAnalytics(eventsList) {
       }
       runningItem = null;
     } else if ((ev === "Main Switch Off" || ev === "Engine Stopped") && !runningItem) {
+      // Also capture Manual Crank 1/2 -> Main Switch Off/Engine Stopped cycles >= 120s
+      // where MarkIIXG omitted the Engine Running event
+      if (lastCrankClearEvent && lastSeenCrank) {
+        const stopDt = sorted[i].dt;
+        const stopRaw = sorted[i].rawDate || stopDt.replace('T', ' ');
+        const diffMs = new Date(stopDt) - new Date(lastCrankClearEvent.dt);
+        const sec = Math.round(diffMs / 1000);
+        if (sec >= 120) {
+          const hrs = sec / 3600.0;
+          const fuel = hrs * fuelRate;
+          const ghg = fuel * ef;
+          const m = Math.floor(sec / 60);
+          const s = sec % 60;
+          cycles.push({
+            idx: cycles.length + 1,
+            crank: lastSeenCrank,
+            startDt: lastCrankClearEvent.dt,
+            startRaw: lastCrankClearEvent.rawDate || lastCrankClearEvent.dt.replace('T', ' '),
+            stopDt: stopDt,
+            stopRaw: stopRaw,
+            durationSec: sec,
+            durationHours: hrs,
+            durationStr: `${m} \u0E19\u0E32\u0E17\u0E35 ${s} \u0E27\u0E34\u0E19\u0E32\u0E17\u0E35`,
+            durationShort: `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} \u0E19\u0E32\u0E17\u0E35`,
+            fuelLiters: fuel,
+            fuelStr: fuel.toFixed(2) + " \u0E25\u0E34\u0E15\u0E23",
+            ghgKg: ghg,
+            ghgStr: ghg.toFixed(2) + " kgCO\u2082e",
+            psi: lastCrankClearEvent.psi,
+            status: "complete",
+            note: "\u0E15\u0E23\u0E27\u0E08\u0E08\u0E32\u0E01 Crank Clear \u2192 Off (\u2265 2 \u0E19\u0E32\u0E17\u0E35)"
+          });
+        }
+      }
       lastSeenCrank = null;
       lastCrankClearEvent = null;
     }
